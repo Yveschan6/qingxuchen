@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>工作经历成果 | XUQING.CHEN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0A0A0F;
+            font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #E0E0FF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .bg-layer { position: fixed; top:0; left:0; width:100%; height:100%; z-index:-2; background: radial-gradient(circle at 30% 20%, #10101A, #050508); }
+        .container { max-width: 1100px; width: 90%; margin: 6rem auto 3rem; z-index: 2; position: relative; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: #B86BFF; text-decoration: none; font-size: 1rem; margin-bottom: 2rem; transition: color 0.3s; }
+        .back-link:hover { color: #F08AFF; }
+        .page-title { font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, #E0E0FF, #B86BFF); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; }
+        .page-desc { font-size: 1rem; color: #C0C0E0; line-height: 1.7; max-width: 800px; margin-bottom: 3rem; background: rgba(20,20,40,0.4); backdrop-filter: blur(8px); border-radius: 20px; padding: 1.5rem; border: 1px solid rgba(184,107,255,0.2); }
+        .gallery { display: flex; flex-direction: column; gap: 2rem; }
+        .gallery-row { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; }
+        .gallery-row.double .gallery-item { flex: 0 1 calc(50% - 0.75rem); max-width: calc(50% - 0.75rem); }
+        .gallery-row.single .gallery-item { flex: 0 1 100%; max-width: 100%; }
+        .gallery-item {
+            background: rgba(20,20,40,0.4);
+            border: 1px solid rgba(184,107,255,0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-item:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(184,107,255,0.3); }
+        .gallery-item img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+        }
+        /* 第二排图片统一尺寸：固定容器高度，图片自适应填充 */
+        .fixed-size {
+            height: 400px;
+        }
+        .fixed-size img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 16px;
+        }
+        .footer-note { text-align: center; margin-top: 3rem; font-size: 0.7rem; color: #5A4A7A; }
+        @media (max-width: 700px) {
+            .gallery-row.double .gallery-item { flex: 0 1 100%; max-width: 100%; }
+            .fixed-size { height: auto; }
+            .fixed-size img { height: auto; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-layer"></div>
+    <div class="container">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 返回主页</a>
+        <h1 class="page-title">工作经历成果</h1>
+        <p class="page-desc">本栏目展示我在运营工作中的实战成果，涵盖我参与或独立负责的运营项目，内容包括自媒体与视频内容的运营实操及真实后台数据，基于数据的复盘分析，以及自建的红人数据库与Discord社区。同时，我对多支爆款视频进行拆解，提炼可复用的内容规律，并将工作中积累的零散资源整理成可复用的系统。每一份成果，都体现着我对“目标导向、数据验证、持续迭代”这一运营闭环的持续实践。</p>
+        <div class="gallery">
+            <!-- 第一排：两张图片（保持原样） -->
+            <div class="gallery-row double">
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/BVwqjT2p/image.png" alt="成果1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/wNh6FWh0/2.png" alt="成果2">
+                </div>
+            </div>
+            <!-- 第二排：两张图片，统一尺寸，添加 fixed-size 类 -->
+            <div class="gallery-row double">
+                <div class="gallery-item fixed-size">
+                    <img src="https://i.ibb.co/tpfqXbqf/3.png" alt="成果3">
+                </div>
+                <div class="gallery-item fixed-size">
+                    <img src="https://i.ibb.co/1Gf005zw/4.png" alt="成果4">
+                </div>
+            </div>
+            <!-- 第三排：一张图片（保持原样） -->
+            <div class="gallery-row single">
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/d49x53hV/2026-6-9-18-21.jpg" alt="成果5">
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">✦ 运营实战，数据驱动 ✦</div>
+    </div>
+</body>
+</html>

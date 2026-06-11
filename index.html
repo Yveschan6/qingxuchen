@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>XUQING.CHEN | 霓虹时间轴 · 作品集</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: default; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: #0A0A0F;
+            font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+            color: #E0E0FF;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        .bg-layer { position: fixed; top:0; left:0; width:100%; height:100%; z-index:-3; background: radial-gradient(circle at 30% 20%, #10101A, #050508); }
+        .flowing-glow { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:-2; overflow:hidden; }
+        .glow-orb { position: absolute; width:80vmax; height:80vmax; border-radius:50%; background: radial-gradient(circle, rgba(184,107,255,0.15) 0%, rgba(0,232,255,0.03) 70%, transparent 100%); filter:blur(60px); animation: floatGlow 18s infinite alternate ease-in-out; }
+        .glow-orb:nth-child(1) { top:-20%; left:-30%; background: radial-gradient(circle, rgba(184,107,255,0.2), rgba(0,232,255,0.05)); animation-duration:22s; }
+        .glow-orb:nth-child(2) { bottom:-20%; right:-25%; background: radial-gradient(circle, rgba(0,232,255,0.15), rgba(184,107,255,0.03)); animation-duration:19s; animation-delay:-5s; }
+        @keyframes floatGlow { 0% { transform: translate(0,0) scale(1); opacity:0.3; } 100% { transform: translate(8%,5%) scale(1.2); opacity:0.7; } }
+        .floating-particles { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:-1; }
+        .particle { position: absolute; width:2px; height:2px; background:rgba(184,107,255,0.6); border-radius:50%; animation: floatParticle 12s infinite alternate ease-in-out; }
+        .particle:nth-child(odd) { background:rgba(0,232,255,0.5); }
+        @keyframes floatParticle { 0% { transform: translate(0,0); opacity:0.2; } 100% { transform: translate(30px, -40px); opacity:0.7; } }
+        .mouse-glow { position: fixed; width:400px; height:400px; background: radial-gradient(circle, rgba(184,107,255,0.2), rgba(0,232,255,0.04) 70%, transparent); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); z-index:9999; transition: transform 0.05s linear; will-change: left, top; opacity:0.5; filter:blur(40px); }
+        .sys-tag { position: fixed; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: rgba(184,107,255,0.7); pointer-events: none; z-index: 10; animation: floatTag 8s infinite alternate ease-in-out; letter-spacing: 1px; white-space: nowrap; }
+        .sys-tag:nth-child(1) { top:10%; left:3%; animation-delay:0s; }
+        .sys-tag:nth-child(2) { top:25%; right:5%; animation-delay:-3s; }
+        .sys-tag:nth-child(3) { bottom:15%; left:5%; animation-delay:-6s; }
+        .sys-tag:nth-child(4) { bottom:30%; right:8%; animation-delay:-4s; }
+        @keyframes floatTag { 0% { transform: translateY(0px); opacity:0.5; } 100% { transform: translateY(-15px); opacity:0.9; } }
+        .nav-glass { position: fixed; top:0; left:0; right:0; background: rgba(10,6,20,0.85); backdrop-filter:blur(16px); border-bottom:1px solid rgba(184,107,255,0.3); box-shadow:0 4px 30px rgba(0,0,0,0.5); z-index:1000; padding:0.6rem 2rem; display:flex; align-items:center; justify-content:center; gap:2rem; flex-wrap:wrap; }
+        .nav-link { color:#C0C0E0; text-decoration:none; font-size:1rem; font-weight:500; transition: color 0.2s, text-shadow 0.2s; display:inline-flex; align-items:center; gap:8px; position:relative; }
+        .nav-link i { font-size:1rem; color:#C0C0E0; transition: color 0.2s; }
+        .nav-link:hover { color:#F08AFF; text-shadow:0 0 8px rgba(184,107,255,0.5); }
+        .nav-link:hover i { color:#F08AFF; }
+        .nav-link::after { content:''; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%) scaleX(0); width:60%; height:2px; background: linear-gradient(90deg, #B86BFF, #00E8FF); border-radius:2px; transition: transform 0.25s ease; }
+        .nav-link:hover::after { transform:translateX(-50%) scaleX(1); }
+        .container { max-width:1300px; margin:0 auto; padding:5rem 2rem 5rem; position:relative; z-index:2; overflow-x:visible; }
+        section { scroll-margin-top:85px; }
+        .lang-switch { position:fixed; top:1rem; right:2rem; background:rgba(20,20,40,0.7); backdrop-filter:blur(8px); padding:0.3rem 0.8rem; border-radius:40px; border:1px solid rgba(184,107,255,0.4); font-size:0.8rem; font-weight:500; z-index:1001; }
+        .lang-switch span { color:#C458FF; cursor:pointer; padding:0 4px; }
+        .lang-switch span:first-child { color:#E0E0FF; border-right:1px solid rgba(184,107,255,0.5); padding-right:8px; margin-right:6px; }
+        .hero-wrapper { display:flex; align-items:stretch; justify-content:space-between; gap:2rem; margin:0; flex-wrap:wrap; position:relative; }
+        .hero-left { flex:1; min-width:280px; display:flex; flex-direction:column; justify-content:center; padding-right:2rem; z-index:2; }
+        #particleTitle { width:100%; height: auto; max-height: 300px; cursor: crosshair; filter: drop-shadow(0 0 15px rgba(184,107,255,0.5)); }
+        .role-container { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; font-size:1.5rem; font-weight:500; margin-top:0.5rem; }
+        .static-label { color:#B8B0D0; font-size:1.2rem; }
+        .dynamic-role { position: relative; height: 2.5rem; line-height: 2.5rem; overflow: hidden; display: inline-block; min-width: 220px; }
+        .role-slide { display:block; animation: fadeSlide 0.5s ease-in-out forwards; color:#00E8FF; text-shadow:0 0 6px #00E8FF; font-weight:600; white-space:nowrap; line-height: 2.5rem; }
+        @keyframes fadeSlide { 0% { opacity:0; transform:translateY(12px); filter:blur(2px);} 100% { opacity:1; transform:translateY(0); filter:blur(0);} }
+        .role-exit { animation: fadeSlideOut 0.3s ease-in forwards; }
+        @keyframes fadeSlideOut { 0% { opacity:1; transform:translateY(0); } 100% { opacity:0; transform:translateY(-12px); filter:blur(2px);} }
+        .hero-right { flex:1.2; min-width:320px; position:relative; margin-right:calc(-1 * ((100vw - 100%) / 2 + 2rem)); width:calc(100% + ((100vw - 100%) / 2 + 2rem)); margin-top:-2rem; margin-bottom:-2rem; border-radius:0; box-shadow:none; background:transparent; overflow:hidden; }
+        .hero-right img { width:100%; height:auto; display:block; border-radius:0; opacity:0.95; object-fit:cover; }
+        .photo-fade-mask { position:absolute; bottom:-1px; left:0; width:100%; height:55%; background: linear-gradient(to top, #0A0A0F 0%, rgba(10,10,15,0.8) 30%, transparent 100%); pointer-events:none; border-radius:0; }
+        .intro-section { margin:10rem 0 10rem; max-width:800px; margin-left:8%; position:relative; z-index:3; }
+        .intro-text { background:rgba(20,20,40,0.4); backdrop-filter:blur(12px); border:none; border-radius:28px; padding:2rem; }
+        .intro-text p { font-size:1rem; line-height:1.6; color:#D0D0F0; margin-bottom:0.8rem; }
+        .intro-text .highlight { color:#B86BFF; font-weight:600; }
+        .timeline { position:relative; margin:5rem 0 12rem 0; }
+        .timeline::before { content:''; position:absolute; left:50%; transform:translateX(-50%); top:0; bottom:0; width:2px; background:linear-gradient(to bottom, #B86BFF, #00E8FF, #B86BFF); box-shadow:0 0 12px rgba(184,107,255,0.6); border-radius:2px; z-index:1; }
+        .timeline-items { display:flex; flex-direction:column; gap:6rem; position:relative; z-index:2; }
+        .timeline-item { display:grid; grid-template-columns:1fr 80px 1fr; align-items:start; gap:1.5rem; position:relative; }
+        .timeline-left { text-align:right; padding-right:0.5rem; }
+        .timeline-right { text-align:left; padding-left:0.5rem; }
+        .timeline-center { display:flex; justify-content:center; align-items:center; }
+        .timeline-node { width:48px; height:48px; background:rgba(20,20,40,0.8); backdrop-filter:blur(8px); border:1px dashed rgba(184,107,255,0.6); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all 0.3s ease; cursor:pointer; box-shadow:0 0 12px rgba(184,107,255,0.3); overflow:hidden; position:relative; }
+        .timeline-node img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+        .timeline-node:hover { border-color:#00E8FF; box-shadow:0 0 16px #B86BFF; transform:scale(1.05); }
+        .timeline-card { background:rgba(20,20,40,0.55); backdrop-filter:blur(8px); border:1px solid rgba(184,107,255,0.3); border-radius:24px; padding:1rem 1.4rem; transition:all 0.3s cubic-bezier(0.2,0.9,0.4,1); cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,0.3); width:100%; text-align:left; }
+        .timeline-card:hover { animation:swing 0.4s ease-in-out forwards; background:rgba(30,20,60,0.9); border-color:#B86BFF; box-shadow:0 0 20px rgba(184,107,255,0.4); transform:translateY(-4px); }
+        @keyframes swing { 0% { transform:translateY(-4px) rotate(0deg); } 25% { transform:translateY(-4px) rotate(3deg); } 50% { transform:translateY(-4px) rotate(-3deg); } 75% { transform:translateY(-4px) rotate(2deg); } 100% { transform:translateY(-4px) rotate(0deg); } }
+        .card-header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+        .card-title { font-size:1.1rem; font-weight:700; color:#FFFFFF; }
+        .card-sub { font-size:0.8rem; font-weight:500; color:#00E8FF; margin-bottom:6px; }
+        .card-details { max-height:0; opacity:0; overflow:hidden; transition:max-height 0.45s ease-out, opacity 0.35s ease; }
+        .timeline-card:hover .card-details { max-height:500px; opacity:1; margin-top:0.8rem; border-top:1px solid rgba(184,107,255,0.3); padding-top:0.8rem; }
+        .desc-text { font-size:0.85rem; line-height:1.5; color:#C0C0E0; margin-bottom:8px; }
+        .skill-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+        .skill-tag { background:rgba(0,232,255,0.12); border:1px solid rgba(0,232,255,0.4); border-radius:30px; padding:2px 10px; font-size:0.65rem; font-weight:500; color:#00E8FF; }
+        .timeline-time { font-family:'JetBrains Mono',monospace; font-size:0.85rem; font-weight:500; color:#B86BFF; background:rgba(0,0,0,0.4); backdrop-filter:blur(4px); padding:6px 14px; border-radius:30px; white-space:nowrap; border:1px solid rgba(184,107,255,0.4); display:inline-block; box-shadow:0 2px 8px rgba(0,0,0,0.2); }
+        .skill-marquee { overflow:hidden; border-radius:48px; background:rgba(15,15,28,0.5); backdrop-filter:blur(12px); border:1px solid rgba(184,107,255,0.12); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 40px rgba(0,0,0,0.3); margin:2rem auto 2.5rem; padding:0.75rem 0; max-width:800px; }
+        .skill-marquee-track { display:flex; width:max-content; gap:0.8rem; padding:0.2rem 0; animation:marqueeScroll 28s linear infinite; }
+        .skill-marquee:hover .skill-marquee-track { animation-play-state:paused; }
+        .marquee-pill { display:inline-flex; align-items:center; gap:6px; background:rgba(184,107,255,0.12); border:1px solid rgba(184,107,255,0.4); border-radius:60px; padding:0.4rem 1rem; font-size:0.8rem; font-weight:500; color:#E0E0FF; white-space:nowrap; transition:0.2s; cursor:default; }
+        .marquee-pill i { color:#B86BFF; font-size:0.8rem; }
+        .marquee-pill:hover { background:#B86BFF; color:#0A0A0F; transform:scale(1.02); }
+        @keyframes marqueeScroll { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+        .contact-section { margin:2rem auto 3rem; max-width:920px; background:rgba(15,15,28,0.5); backdrop-filter:blur(8px); border-radius:32px; padding:1.5rem 1rem; border:1px solid rgba(184,107,255,0.25); }
+        .section-title { font-size:1.5rem; font-weight:600; margin-bottom:1.5rem; color:#C458FF; letter-spacing:-0.3px; border-left:4px solid #B86BFF; padding-left:1rem; }
+        .contact-grid { display:grid; grid-template-columns: repeat(2, 320px); justify-content:center; gap:1.2rem; margin-top:1rem; }
+        .contact-card { background:rgba(20,20,40,0.55); backdrop-filter:blur(8px); border-radius:18px; padding:0.8rem 1rem; transition:all 0.3s ease; cursor:pointer; border:1px solid rgba(184,107,255,0.2); display:flex; align-items:center; gap:0.8rem; text-decoration:none; color:inherit; width:320px; }
+        .contact-card:hover { background:rgba(30,20,60,0.85); border-color:#B86BFF; transform:translateY(-3px); box-shadow:0 0 16px rgba(184,107,255,0.3); }
+        .contact-icon-circle { width:40px; height:40px; background:rgba(184,107,255,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:#B86BFF; flex-shrink:0; }
+        .contact-info { flex:1; }
+        .contact-label { font-size:0.65rem; color:#8A8AB0; text-transform:uppercase; letter-spacing:1px; }
+        .contact-value { font-size:0.85rem; color:#E0E0FF; font-weight:500; word-break:break-word; }
+        .reply-note { margin-top:1.2rem; font-size:0.75rem; color:#8A8AB0; display:flex; align-items:center; gap:6px; justify-content:center; }
+        .portfolio-section { margin:2rem 0 3rem; background:rgba(15,15,28,0.5); backdrop-filter:blur(8px); border-radius:32px; padding:2rem 1.5rem; border:1px solid rgba(184,107,255,0.25); }
+        .portfolio-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:1.8rem; margin-top:1rem; }
+        .portfolio-link { text-decoration:none; color:inherit; display:block; cursor:pointer; }
+        .portfolio-item { background:rgba(20,20,40,0.55); backdrop-filter:blur(8px); border-radius:24px; padding:1.2rem; transition:all 0.3s ease; border:1px solid rgba(184,107,255,0.2); display:flex; flex-direction:column; height:100%; }
+        .portfolio-link:hover .portfolio-item { transform:translateY(-6px); border-color:#B86BFF; box-shadow:0 0 18px rgba(184,107,255,0.3); background:rgba(30,20,60,0.8); }
+        .portfolio-cover { width:100%; height:auto; border-radius:16px; margin-bottom:1rem; object-fit:cover; aspect-ratio:16 / 10; }
+        .portfolio-title { font-size:1.1rem; font-weight:600; color:#FFFFFF; margin-bottom:0.5rem; }
+        .portfolio-desc { font-size:0.85rem; color:#B0B0D0; line-height:1.4; flex:1; }
+        .explore-btn-wrapper { display:flex; justify-content:center; margin-top:2rem; }
+        .explore-btn { background:transparent; border:2px solid #B86BFF; padding:0.8rem 2rem; font-size:1rem; font-weight:600; color:#E0E0FF; border-radius:60px; backdrop-filter:blur(5px); transition:0.3s; cursor:pointer; }
+        .explore-btn:hover { background:#B86BFF; color:#0A0A0F; box-shadow:0 0 20px #B86BFF; }
+        .footer-note { text-align:center; margin-top:3rem; font-size:0.7rem; color:#5A4A7A; }
+        .fade-up { opacity:0; transform:translateY(30px); transition: opacity 0.7s cubic-bezier(0.2,0.9,0.4,1), transform 0.6s ease; }
+        .fade-up.visible { opacity:1; transform:translateY(0); }
+        @media (max-width:850px) { .timeline::before{display:none;} .timeline-item{grid-template-columns:1fr; gap:1rem; margin-bottom:3rem;} .timeline-left,.timeline-right,.timeline-center{text-align:left;padding:0;} .timeline-center{order:1;justify-content:flex-start;margin:0.5rem 0;} .timeline-node{width:36px;height:36px;} .timeline-left{order:2;} .timeline-right{order:3;} .timeline-item.work .timeline-left{order:3;} .timeline-item.work .timeline-right{order:2;} }
+        @media (max-width:800px) { .intro-section{margin-left:5%;margin-right:5%;max-width:90%;} .hero-wrapper{flex-direction:column;align-items:center;} .hero-left{padding-right:0;text-align:center;} .hero-right{margin-right:0;margin-top:0;width:100%;margin-bottom:0;} }
+        @media (max-width:740px) { .contact-grid{grid-template-columns:1fr;justify-items:center;} .contact-card{width:100%;max-width:320px;} .contact-section{max-width:95%;margin-left:auto;margin-right:auto;} .skill-marquee{max-width:95%;} }
+        @media (max-width:700px) { .container{padding:1rem 1rem 4rem;} .portfolio-grid{grid-template-columns:1fr;} }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="floating-particles">
+    <div class="particle" style="top:15%; left:10%; animation-duration:14s;"></div>
+    <div class="particle" style="top:45%; right:20%; animation-duration:18s; animation-delay:-2s;"></div>
+    <div class="particle" style="bottom:25%; left:25%; animation-duration:16s; animation-delay:-5s;"></div>
+    <div class="particle" style="top:70%; right:15%; animation-duration:20s; animation-delay:-7s;"></div>
+    <div class="particle" style="bottom:40%; left:70%; animation-duration:13s; animation-delay:-3s;"></div>
+    <div class="particle" style="top:30%; right:50%; animation-duration:22s; animation-delay:-1s;"></div>
+    <div class="particle" style="bottom:10%; left:50%; animation-duration:17s; animation-delay:-4s;"></div>
+    <div class="particle" style="top:60%; left:80%; animation-duration:19s; animation-delay:-6s;"></div>
+</div>
+<div class="flowing-glow">
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+</div>
+<div class="mouse-glow" id="mouseGlow"></div>
+<div class="sys-tag">● SYS.ONLINE</div>
+<div class="sys-tag">LATENCY : 12ms</div>
+<div class="sys-tag">NODES : 2048</div>
+<div class="sys-tag">FREQ : 432Hz</div>
+
+<nav class="nav-glass">
+    <a href="#about" class="nav-link"><i class="fa-solid fa-user-astronaut"></i> 关于我</a>
+    <a href="#experience" class="nav-link"><i class="fa-solid fa-timeline"></i> 经历</a>
+    <a href="#skills" class="nav-link"><i class="fa-solid fa-microchip"></i> 技能</a>
+    <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> 联系</a>
+    <a href="#portfolio" class="nav-link"><i class="fa-solid fa-folder-open"></i> 作品集</a>
+</nav>
+<div class="lang-switch">
+    <span>中</span> <span>EN</span>
+</div>
+
+<div class="container">
+    <section id="about" class="fade-up">
+        <div class="hero-wrapper">
+            <div class="hero-left">
+                <canvas id="particleTitle"></canvas>
+                <div class="role-container">
+                    <span class="static-label">✦</span>
+                    <div class="dynamic-role" id="dynamicRole">
+                        <span class="role-slide">HKUST Master</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <img src="https://i.ibb.co/gZX1wrwr/3.png" alt="Xuqing Chen portrait">
+                <div class="photo-fade-mask"></div>
+            </div>
+        </div>
+        <div class="intro-section">
+            <div class="intro-text">
+                <p>✨ <span class="highlight">陈旭晴</span></p>
+                <p>经济统计学与公共管理双重背景，国际交换经历，英语粤语流利。具备数据驱动思维、国际视野及跨文化沟通。曾在中银香港、深圳瞬联传媒及自媒体积累实战经验，并积极将AI工具应用于图文视频创作及利用AI Agent搭建网站等数字作品。始终相信持续学习与灵活适应能为不同团队创造真实价值。</p>
+                <p>📍 现居广州 · 持续探索 AI Agent&AI Tools / 媒体运营营销/图文视频设计</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="timeline fade-up">
+        <div class="timeline-items">
+            <div class="timeline-item education"><div class="timeline-left"><div class="timeline-card"><div class="card-header"><span class="card-title">广州华商学院</span></div><div class="card-sub">经济统计学 学士 · 英国北安普顿大学交换生</div><div class="card-details"><div class="desc-text"><strong>核心课程：</strong>概率论与数理统计、多元统计分析、线性代数、商业经济统计、计量经济学、时间序列分析、数据处理技术与 SPSS</div><div class="desc-text" style="margin-top:10px;"><strong>🇬🇧 北安普顿大学交换：</strong>战略商业分析、国际贸易融资、国际营销策略</div><div class="skill-tags"><span class="skill-tag">统计分析</span><span class="skill-tag">SPSS</span><span class="skill-tag">计量经济学</span><span class="skill-tag">国际商务</span></div></div></div></div><div class="timeline-center"><div class="timeline-node"><img src="https://i.ibb.co/Y7BRWnD6/f-V8-Ayk-TRF.jpg" alt="广州华商学院"></div></div><div class="timeline-right"><div class="timeline-time">2014.09 - 2018.06</div></div></div>
+            <div class="timeline-item work"><div class="timeline-left"><div class="timeline-time">2018.08 - 2019.05</div></div><div class="timeline-center"><div class="timeline-node"><img src="https://i.ibb.co/4gZQVdY2/ec63b9da5989df47e2dba45ab779d373.jpg" alt="中银香港"></div></div><div class="timeline-right"><div class="timeline-card"><div class="card-header"><span class="card-title">中银香港</span></div><div class="card-sub">分行培训生</div><div class="card-details"><div class="desc-text">负责银行运营与金融产品销售，处理客户等级更新、定存、货币兑换、国际汇款等，并为国际客户提供咨询。</div><div class="skill-tags"><span class="skill-tag">银行运营</span><span class="skill-tag">金融销售</span><span class="skill-tag">国际业务</span></div></div></div></div></div>
+            <div class="timeline-item work"><div class="timeline-left"><div class="timeline-time">2019.11 - 2020.03</div></div><div class="timeline-center"><div class="timeline-node"><img src="https://i.ibb.co/5WyJZ76c/Da-Han.jpg" alt="深圳大航供应链有限公司"></div></div><div class="timeline-right"><div class="timeline-card"><div class="card-header"><span class="card-title">深圳大航供应链有限公司</span></div><div class="card-sub">市场部商务助理</div><div class="card-details"><div class="desc-text">统筹粤港澳大湾区线上品牌形象与多平台运营，建立200+人社群；牵头用WordPress、Easesales、易企秀设计月刊，跨部门打造统一视觉内容。</div><div class="skill-tags"><span class="skill-tag">品牌运营</span><span class="skill-tag">社群管理</span><span class="skill-tag">WordPress</span><span class="skill-tag">跨部门协作</span></div></div></div></div></div>
+            <div class="timeline-item work"><div class="timeline-left"><div class="timeline-time">2020.06 - 2023.08</div></div><div class="timeline-center"><div class="timeline-node"><img src="https://i.ibb.co/BHYjTFqk/u-4197109699-739010588-fm-253-fmt-auto-app-138-f-PNG.jpg" alt="进修学习提升"></div></div><div class="timeline-right"><div class="timeline-card"><div class="card-header"><span class="card-title">进修学习提升</span></div><div class="card-sub">自我提升</div><div class="card-details"><div class="desc-text">深度实践抖音直播带货及电商内容，掌握选品、内容创作、流量投放与数据复盘，同步学习后台数据分析与AI工具应用，并坚持提升英语水平。</div><div class="skill-tags"><span class="skill-tag">抖音直播</span><span class="skill-tag">电商运营</span><span class="skill-tag">数据分析</span><span class="skill-tag">AI工具</span><span class="skill-tag">英语提升</span></div></div></div></div></div>
+            <div class="timeline-item work"><div class="timeline-left"><div class="timeline-time">2023.10 - 2024.05</div></div><div class="timeline-center"><div class="timeline-node"><img src="https://i.ibb.co/xKsz5Dpp/2026-6-9-00-04.jpg" alt="深圳瞬联传媒有限公司"></div></div><div class="timeline-right"><div class="timeline-card"><div class="card-header"><span class="card-title">深圳瞬联传媒有限公司</span></div><div class="card-sub">海外 KOL 运营专家</div><div class="card-details"><div class="desc-text">负责海外营销推广，运用数据驱动优化与流程标准化，为润百颜策划TikTok活动产出64条视频获200万+互动，通过A/B测试一周转化率提升30%，将达人合作成本从800美元降至180美元，搭建100+人Discord社群，助力中国品牌进入美国市场。</div><div class="skill-tags"><span class="skill-tag">海外KOL</span><span class="skill-tag">TikTok</span><span class="skill-tag">A/B测试</span><span class="skill-tag">数据分析</span><span class="skill-tag">成本优化</span><span class="skill-tag">社群运营</span></div></div></div></div></div>
+            <div class="timeline-item work"><div class="timeline-left"><div class="timeline-time">2024.06 - 2025.08</div></div><div class="timeline-center"><div class="timeline-node"><img src="https://i.ibb.co/ynMFXqgq/We-Media-logo.jpg" alt="自媒体运营"></div></div><div class="timeline-right"><div class="timeline-card"><div class="card-header"><span class="card-title">自媒体运营</span></div><div class="card-sub">运营</div><div class="card-details"><div class="desc-text">精通营销与账号运营，独立完成小红书图文引流至淘宝成交全链路（单篇曝光8000+、私域引流30%、转化率超80%、客单价1000+元），同时运营公益账号月播放量300万、垂类账号总互动量150万，并积累海外KOL资源。</div><div class="skill-tags"><span class="skill-tag">小红书运营</span><span class="skill-tag">私域引流</span><span class="skill-tag">图文引流</span><span class="skill-tag">短视频</span><span class="skill-tag">海外KOL资源</span></div></div></div></div></div>
+            <div class="timeline-item education"><div class="timeline-left"><div class="timeline-card"><div class="card-header"><span class="card-title">香港科技大学 HKUST</span></div><div class="card-sub">公共管理 硕士</div><div class="card-details"><div class="desc-text"><strong>核心课程：</strong>基于人工智能的创意与批判性媒体制作，生成式人工智能与艺术，公共管理的经济推理，技术、创新与公共政策，技术创新中的公共管理。</div><div class="skill-tags"><span class="skill-tag">AI创意媒体</span><span class="skill-tag">生成式AI</span><span class="skill-tag">公共政策</span><span class="skill-tag">技术创新</span></div></div></div></div><div class="timeline-center"><div class="timeline-node"><img src="https://i.ibb.co/9k00fPwJ/HKUST.jpg" alt="香港科技大学"></div></div><div class="timeline-right"><div class="timeline-time">2025.09 - 2026.07</div></div></div>
+        </div>
+    </section>
+
+    <section id="skills" class="fade-up">
+        <div class="skill-marquee">
+            <div class="skill-marquee-track">
+                <span class="marquee-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> 视觉审美</span>
+                <span class="marquee-pill"><i class="fa-solid fa-camera-retro"></i> 摄影剪辑文案</span>
+                <span class="marquee-pill"><i class="fa-solid fa-chart-line"></i> 数据驱动运营</span>
+                <span class="marquee-pill"><i class="fa-solid fa-paint-brush"></i> Canva设计</span>
+                <span class="marquee-pill"><i class="fa-solid fa-robot"></i> AI图像视频创作</span>
+                <span class="marquee-pill"><i class="fa-solid fa-code"></i> Vibecoding(AI辅助编程)</span>
+                <span class="marquee-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> 视觉审美</span>
+                <span class="marquee-pill"><i class="fa-solid fa-camera-retro"></i> 摄影剪辑文案</span>
+                <span class="marquee-pill"><i class="fa-solid fa-chart-line"></i> 数据驱动运营</span>
+                <span class="marquee-pill"><i class="fa-solid fa-paint-brush"></i> Canva设计</span>
+                <span class="marquee-pill"><i class="fa-solid fa-robot"></i> AI图像视频创作</span>
+                <span class="marquee-pill"><i class="fa-solid fa-code"></i> Vibecoding(AI辅助编程)</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section fade-up">
+        <div class="section-title">📬 联系我</div>
+        <div class="contact-grid">
+            <a href="mailto:chenxuqing020@163.com" class="contact-card"><div class="contact-icon-circle"><i class="fa-solid fa-envelope"></i></div><div class="contact-info"><div class="contact-label">邮箱</div><div class="contact-value">chenxuqing020@163.com</div></div></a>
+            <div class="contact-card"><div class="contact-icon-circle"><i class="fa-brands fa-weixin"></i></div><div class="contact-info"><div class="contact-label">微信</div><div class="contact-value">NOONEBEYOU</div></div></div>
+            <a href="tel:+8615918888137" class="contact-card"><div class="contact-icon-circle"><i class="fa-solid fa-phone"></i></div><div class="contact-info"><div class="contact-label">电话</div><div class="contact-value">+86-15918888137</div></div></a>
+            <a href="tel:+85246839984" class="contact-card"><div class="contact-icon-circle"><i class="fa-solid fa-phone"></i></div><div class="contact-info"><div class="contact-label">电话</div><div class="contact-value">+852-46839984</div></div></a>
+        </div>
+        <div class="reply-note"><i class="fa-solid fa-clock"></i> 通常在 24 小时内回复</div>
+    </section>
+
+    <section id="portfolio" class="portfolio-section fade-up">
+        <div class="section-title">📁 我的作品集</div>
+        <div class="portfolio-grid">
+            <a href="ai-creation.html" class="portfolio-link" target="_blank">
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/PGw8m821/image.png" alt="AI可控创作" class="portfolio-cover">
+                    <div class="portfolio-title">AI可控创作</div>
+                    <div class="portfolio-desc">分镜级原创电影短片、精准调控的图像，AI结合代码与制图工具生成的思维导图。</div>
+                </div>
+            </a>
+            <a href="canva-design.html" class="portfolio-link" target="_blank">
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/3Y9KkLBM/image.png" alt="Canva设计" class="portfolio-cover">
+                    <div class="portfolio-title">Canva设计</div>
+                    <div class="portfolio-desc">运用Canva完成的海报与PPT，注重结构化呈现与视觉舒适度。</div>
+                </div>
+            </a>
+            <a href="work-results.html" class="portfolio-link" target="_blank">
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/BVwqjT2p/image.png" alt="工作经历成果" class="portfolio-cover">
+                    <div class="portfolio-title">工作经历成果</div>
+                    <div class="portfolio-desc">运营实战成果，数据复盘，红人数据库与Discord社区。</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <div class="explore-btn-wrapper fade-up">
+        <button class="explore-btn" id="exploreBtn">✨ EXPLORE MY JOURNEY ✨</button>
+    </div>
+    <div class="footer-note">✦ 霓虹轨迹 · 持续进化 · AI 创造者 ✦</div>
+</div>
+
+<script>
+    // 粒子标题系统
+    const canvas = document.getElementById('particleTitle');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const mouse = { x: -1000, y: -1000 };
+    const TEXT = 'XUQING.CHEN';
+    function resizeCanvas() { const container = canvas.parentElement; canvas.width = container.clientWidth; canvas.height = 200; }
+    window.addEventListener('resize', () => { resizeCanvas(); generateParticles(); });
+    function generateParticles() {
+        const fontSize = Math.min(canvas.width / 8, 80);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = `700 ${fontSize}px "Inter", "PingFang SC", sans-serif`;
+        ctx.fillStyle = 'white';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const textX = canvas.width / 2; const textY = canvas.height / 2;
+        ctx.fillText(TEXT, textX, textY);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const step = 4; particles = [];
+        for (let y = 0; y < canvas.height; y += step) {
+            for (let x = 0; x < canvas.width; x += step) {
+                const index = (y * canvas.width + x) * 4;
+                if (imageData[index + 3] > 128) {
+                    particles.push({ x, y, originX: x, originY: y, vx: 0, vy: 0, size: Math.random() * 2 + 1 });
+                }
+            }
+        }
+    }
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let p of particles) {
+            const dx = p.x - mouse.x; const dy = p.y - mouse.y;
+            const dist = Math.sqrt(dx*dx + dy*dy); const forceRadius = 120;
+            if (dist < forceRadius) { const force = (forceRadius - dist) / forceRadius; const angle = Math.atan2(dy, dx); p.vx += Math.cos(angle)*force*0.3; p.vy += Math.sin(angle)*force*0.3; }
+            p.vx += (p.originX - p.x) * 0.02; p.vy += (p.originY - p.y) * 0.02;
+            p.vx *= 0.9; p.vy *= 0.9; p.x += p.vx; p.y += p.vy;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fillStyle = 'rgba(184,107,255,0.9)'; ctx.fill();
+        }
+        requestAnimationFrame(animate);
+    }
+    canvas.addEventListener('mousemove', (e) => { const rect = canvas.getBoundingClientRect(); mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top; });
+    canvas.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000; });
+
+    // ---------- 修复后的交互音效（确保能播放） ----------
+    let audioCtx = null;
+    let audioReady = false;       // 音频是否就绪的标志
+    const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+
+    // 在用户首次点击页面时，创建并激活 AudioContext
+    function initAudio() {
+        if (!audioCtx) {
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            } catch(e) {
+                return;
+            }
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().then(() => {
+                audioReady = true;
+            }).catch(() => {});
+        } else {
+            audioReady = true;
+        }
+    }
+
+    // 全局点击触发初始化
+    document.addEventListener('click', initAudio, { once: false });
+
+    function playMusicBox(x, y) {
+        if (!audioReady || !audioCtx) return;
+        const index = Math.floor((x / canvas.width) * notes.length);
+        const freq = notes[Math.min(index, notes.length - 1)];
+        const now = audioCtx.currentTime;
+        const gainNode = audioCtx.createGain();
+        const osc = audioCtx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gainNode.gain.setValueAtTime(0.08, now);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+        if (Math.random() < 0.15) {
+            const rect = canvas.getBoundingClientRect();
+            playMusicBox(e.clientX - rect.left, e.clientY - rect.top);
+        }
+    });
+
+    resizeCanvas(); generateParticles(); animate();
+
+    // 动态角色轮换
+    const roles = ["HKUST Master", "AI creation", "Marketing&Operation", "Base GZ/HK"];
+    let roleIndex = 0; const roleContainer = document.getElementById('dynamicRole');
+    function updateRole() { const newRole = roles[(roleIndex+1)%roles.length]; const oldSpan = roleContainer.querySelector('.role-slide'); if(!oldSpan)return; oldSpan.classList.add('role-exit'); setTimeout(()=>{ oldSpan.remove(); const newSpan=document.createElement('span'); newSpan.className='role-slide'; newSpan.innerText=newRole; roleContainer.appendChild(newSpan); roleIndex=(roleIndex+1)%roles.length; },200); }
+    setInterval(updateRole, 3000);
+
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.2 });
+    fadeElements.forEach(el => observer.observe(el));
+    setTimeout(()=>{ document.querySelectorAll('.fade-up').forEach(el=>{ if(el.getBoundingClientRect().top < window.innerHeight-50) el.classList.add('visible'); }); },100);
+
+    const mouseGlow = document.getElementById('mouseGlow');
+    document.addEventListener('mousemove', (e)=>{ mouseGlow.style.left = e.clientX+'px'; mouseGlow.style.top = e.clientY+'px'; });
+
+    document.getElementById('exploreBtn').addEventListener('click', ()=>{ alert('✨ 感谢探索 Xuqing 的旅程 ✨\n更多精彩经历与项目正在构建中，欢迎交流！'); window.scrollTo({ top:0, behavior:'smooth' }); });
+
+    const enBtn = document.querySelector('.lang-switch span:last-child');
+    const zhBtn = document.querySelector('.lang-switch span:first-child');
+    function setLanguage(lang) {
+        const introFirst = document.querySelector('.intro-text p:first-child');
+        const introSecond = document.querySelector('.intro-text p:nth-child(2)');
+        const introLoc = document.querySelector('.intro-text p:last-child');
+        if(lang==='en'){
+            if(introFirst) introFirst.innerHTML='✨ <span class="highlight">Chen Xuqing</span>';
+            if(introSecond) introSecond.innerHTML='With dual backgrounds in Economic Statistics and Public Management, international exchange experience, and fluency in English and Cantonese. Possessing data-driven mindset, global perspective, and cross-cultural communication skills. Gained practical experience at Bank of China (Hong Kong), Shenzhen Shunlian Media, and as a self-media operator, while actively applying AI tools in graphic-video creation and building websites with AI Agents. I firmly believe that continuous learning and adaptability can create real value for diverse teams.';
+            if(introLoc) introLoc.innerHTML='📍 Guangzhou · Exploring AI Agents & AI Tools / Media Operations & Marketing / Graphic & Video Design';
+            document.querySelector('.contact-section .section-title').innerHTML='📬 Contact Me';
+            document.querySelector('.portfolio-section .section-title').innerHTML='📁 My Portfolio';
+        } else {
+            if(introFirst) introFirst.innerHTML='✨ <span class="highlight">陈旭晴</span>';
+            if(introSecond) introSecond.innerHTML='经济统计学与公共管理双重背景，国际交换经历，英语粤语流利。具备数据驱动思维、国际视野及跨文化沟通。曾在中银香港、深圳瞬联传媒及自媒体积累实战经验，并积极将AI工具应用于图文视频创作及利用AI Agent搭建网站等数字作品。始终相信持续学习与灵活适应能为不同团队创造真实价值。';
+            if(introLoc) introLoc.innerHTML='📍 现居广州 · 持续探索 AI Agent&AI Tools / 媒体运营营销/图文视频设计';
+            document.querySelector('.contact-section .section-title').innerHTML='📬 联系我';
+            document.querySelector('.portfolio-section .section-title').innerHTML='📁 我的作品集';
+        }
+    }
+    zhBtn.addEventListener('click', ()=>setLanguage('zh'));
+    enBtn.addEventListener('click', ()=>setLanguage('en'));
+</script>
+</body>
+</html>
